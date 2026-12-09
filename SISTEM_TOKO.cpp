@@ -37,3 +37,30 @@ bool isEmptyProduk(adrKategori k)
 {
     return k == nullptr || k->firstProduk == nullptr;
 }
+
+void insertKategori(List& L, adrKategori k)
+{
+    if (L.first == nullptr){
+        L.first = k;
+        L.last = k;
+    }else {
+        k->prev = L.last;
+        L.last -> next = k;
+        L.last = k;
+    }
+}
+
+void insertProduk(adrKategori k, infotypeProduk x)
+{
+    adrProduk p = createProduk(x);
+    if (k.firstProduk == nullptr){
+        k.firstProduk = p;
+    }else {
+        adrProduk q = k->firstProduk;
+        while (q->next != nullptr){
+            q = q->next;
+        }
+        p->prev = q;
+        q->next = p;
+    }
+}
