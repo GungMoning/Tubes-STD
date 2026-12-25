@@ -135,20 +135,56 @@ adrProduk findProduk(adrKategori k, string kode){
 }
 
 void stokIn(adrProduk p, int jumlah){
-
+    p-> infotypeProduk.stok = p-> infotypeProduk + jumlah;
 }
 void stokOut(adrProduk p, int jumlah){
-
+    p-> infotypeProduk.stok = p->infotypeProduk - jumlah;
 }
-int countProduk(adrKategori k){
+int countProduk(adrKategori k){                             //Menghitung Jumlah Node
+    int jumlah = 0;
+    adrProduk p = k->firstProduk;
 
+    while(p != nullptr){
+        jumlah++;
+        p = p-> next;
+    }
+
+    return jumlah;
 }
 int totalInventoryValue(List L){
+    int total = 0;
+    adrKategori k = L.first;
+    adrProduk p;
 
+    while(k != nullptr){
+        p = k-> firstProduk;
+        while(p != nullptr){
+            total += p->info.harga * p->info.stok;
+            p = p-> next;
+        }
+        k = k-> next;
+    }
+    return total;
 }
 void printAll(List L){
+    adrKategori p = L.first;
 
+    while(p != nullptr){
+        cout << "Kategori       : " << p-> infotypeKategori.namaKategori << "( " << p-> infotypeKategori.idKategori " )" << endl;
+        cout << "Produk         : ";
+        adrProduk k = k->firstProduk;
+        while(k != nullptr){
+            cout << "- " << k-> infotypeProduk.namaProduk << endl;
+            k = k-> next;
+        }
+        cout << endl << endl;
+        p = p-> next;
+    }
 }
 void updateProduk(adrProduk p, infotypeProduk x){
-
+    if(p != nullptr){
+        updateProduk(p, x);
+    } else {
+        insertProduk(k, x);
+    }
 }
