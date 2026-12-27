@@ -191,3 +191,85 @@ void updateProduk(adrProduk p, infotypeProduk x){
         insertProduk(k, x);
     }
 }
+
+void produkTermurah(List L){
+    adrKategori k = L.first;
+    adrProduk p;
+    int minHarga;
+    bool ditemukan = false;
+
+    while(k != nullptr){
+        p = k->firstProduk;
+        while(p != nullptr){
+            if(!ditemukan || p->info.harga < minHarga){
+                minHarga = p->info.harga;
+                ditemukan = true;
+            }
+            p = p-> next;
+        }
+        k = k-> next;
+    }
+
+    if(!ditemukan){
+        cout << "Belum ada produk!!!" << endl;
+        return;
+    }
+    k = L.first
+    while(k != nullptr){
+        p = k-> firstProduk;
+
+        while(p != nullptr){
+            if(p-> info.harga == minHarga){
+                cout << "Kategori       : " << k-> info.namaKategori << endl;
+                cout << "Produk         : " << p-> info.namaProduk << endl;
+                cout << "Harga          : " << p-> info.harga << endl;
+            }
+            p = p-> next;
+        }
+        k = k-> next;
+    }
+}
+void produkTermahal(List L){
+    adrKategori k = L.first;
+    adrProduk p;
+    int maxHarga;
+    bool ditemukan = false;
+
+
+        while (p != nullptr) {
+            if (!ditemukan || p->info.harga > maxHarga) {
+                maxHarga = p->info.harga;
+                ditemukan = true;
+            }
+            p = p->next;
+        }
+
+        k = k->next;
+    }
+
+    if (!ditemukan) {
+        cout << "Belum ada produk!" << endl;
+        return;
+    }
+
+    k = L.first;
+
+    while (k != nullptr) {
+        p = k->firstProduk;
+
+        while (p != nullptr) {
+            if (p->info.harga == maxHarga) {
+                cout << "Kategori       : " << k->info.namaKategori << endl;
+                cout << "Produk         : " << p->info.namaProduk << endl;
+                cout << "Harga          : " << p->info.harga << endl;
+                cout << endl;
+            }
+            p = p->next;
+        }
+
+        k = k->next;
+    }
+}
+void cariRentanProduk(List L, int a, int b){
+
+}

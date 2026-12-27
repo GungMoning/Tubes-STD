@@ -59,4 +59,7 @@ int countProduk(adrKategori k);
 int totalInventoryValue(List L);
 void printAll(List L);
 void updateProduk(adrProduk p, infotypeProduk x);
+void produkTermurah(List L);
+void produkTermahal(List L);
+void cariRentanProduk(List L, int a, int b);
 #endif
