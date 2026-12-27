@@ -271,5 +271,33 @@ void produkTermahal(List L){
     }
 }
 void cariRentanProduk(List L, int a, int b){
+    adrKategori k = L.first;
+    adrProduk p;
+    bool ditemukan = false;
 
+    if(a > b){
+        cout << "Harga Tidak Valid" endl;
+        return;
+    }
+
+    while(k != nullptr){
+        p = k-> firstProduk;
+
+        while(p != nullptr){
+            if(p-> info.harga >= a && p-> info.harga <= b){
+                cout << "Kategori       : " << k-> info.namaKategori << endl;
+                cout << "Produk         : " << p-> info.namaProduk << endl;
+                cout << "Harga          : " << p-> info.harga << endl;
+                cout << endl;
+
+                ditemukan = true;
+            }
+            p = p-> next;
+        }
+        k = k-> next;
+    }
+
+    if(!ditemukan){
+        cout << "Produk dalam rentan tersebut tidak ditemukan" endl;
+    }
 }
