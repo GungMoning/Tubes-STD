@@ -69,7 +69,7 @@ void deleteKategori(List &L, string id){
     adrKategori p = findKategori(L, id);
 
     if(p == nullptr){
-        cout << "Tidak ada kategori tersebut disini";
+        cout << "Tidak ada kategori tersebut disini" << endl;
         return;
     }
 
@@ -79,19 +79,22 @@ void deleteKategori(List &L, string id){
     } else if(p == L.first){                //kalo pertama
         L.first = p-> next;
         L.first-> prev = nullptr;
-    } else if(p == L.last){                 // kalo diakhor
+    } else if(p == L.last){                 // kalo diakhir
         L.last = p-> prev;
         L.last-> next = nullptr;
     } else{                                 //kalo ditengah (yg ini bingung gmna asli)
-
+        p->prev->next = p->next;
+        p->next->prev = p->prev;
     }
-
-    return p;
-    cout << "Kategori berhasi diapus, yeyy";
+    while (p->firstProduk != nullptr) {
+        adrProduk k = p->firstProduk;
+        p->firstProduk = k->next;
+    }
+    cout << "Kategori berhasi diapus, yeyy" << endl;
 }
 void deleteProduk(adrKategori k, string kode){
     if(p == nullptr || p->firstProduk == nullptr){
-        cout << "Tidak ada produk tersebut disini";         
+        cout << "Tidak ada produk tersebut disini" << endl;
         return;
     }
 
