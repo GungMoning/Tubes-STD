@@ -117,32 +117,54 @@ void deleteProduk(adrKategori k, string kode){
         prec-> next = c-> next;
     }
 
-    delete c;
+    if (c->next != nullptr){
+        c->next->prev = prec;
+    }
 
     cout << "Produk berhasil dihapus";
 }
 adrKategori findKategori(List L, string id){
     adrKategori p = L.first;
-    while(p != nullptr && p-> info.idKategori){
+    while(p != nullptr && p-> info.idKategori != id){
         p = p-> next;
     }
     return p;
 }
 adrProduk findProduk(adrKategori k, string kode){
+    if (k == nullptr){
+        cout << "Kategori tidak ditemukan" << endl;\
+        return nullptr;
+    }
     adrProduk p = k->firstProduk;
 
-    while(p != nullptr && p-> info.kodeProduk){
+    while(p != nullptr && p-> info.kodeProduk != kode){
         p = p-> next;
     }
     return p;
 }
 
 void stokIn(adrProduk p, int jumlah){
-    p-> infotypeProduk.stok = p-> infotypeProduk + jumlah;
+    if (p == nullptr){
+        cout << "Produk tidak ditemukan" << endl;
+    }else if (jumlah <= 0){
+        cout << "Jumlah harus lebih dari 0" << endl;
+    }else {
+        p->info.stok = p->info.stok + jumlah;
+    }
 }
+
 void stokOut(adrProduk p, int jumlah){
-    p-> infotypeProduk.stok = p->infotypeProduk - jumlah;
+    if (p == nullptr){
+        cout << "Produk tidak ditemukan" << endl;
+    }else if (jumlah <= 0){
+        cout << "Jumlah tidak valid" << endl;
+    }else if (jumlah > p->info.stok){
+        cout << "Jumlah yang ingin dihapus lebih banyak dari stok produk" << endl;
+    }else {
+        p->info.stok = p->info.stok - jumlah;
+    }
 }
+
 int countProduk(adrKategori k){                             //Menghitung Jumlah Node
     int jumlah = 0;
     adrProduk p = k->firstProduk;
@@ -170,25 +192,29 @@ int totalInventoryValue(List L){
     return total;
 }
 void printAll(List L){
-    adrKategori p = L.first;
+    adrKategori k = L.first;
 
-    while(p != nullptr){
-        cout << "Kategori       : " << p-> infotypeKategori.namaKategori << "( " << p-> infotypeKategori.idKategori " )" << endl;
-        cout << "Produk         : ";
-        adrProduk k = k->firstProduk;
-        while(k != nullptr){
-            cout << "- " << k-> infotypeProduk.namaProduk << endl;
-            k = k-> next;
+    while(k != nullptr){
+        cout << "Kategori       : " << k->info.namaKategori << " (" << k->info.idKategori << ")" << endl;
+        cout << "Nama Produk         Stok " << endl;
+
+        adrProduk p = k->firstProduk;
+        while(p != nullptr){
+            cout << "- " << p->info.namaProduk << "          (" << p->info.stok << ")" << endl;
+            p = p->next;
         }
-        cout << endl << endl;
-        p = p-> next;
+
+        cout << endl;
+        k = k->next;
     }
 }
+
 void updateProduk(adrProduk p, infotypeProduk x){
     if(p != nullptr){
-        updateProduk(p, x);
+        p->info = x;
+        cout << "Produk berhasil diupdate" << endl;
     } else {
-        insertProduk(k, x);
+        cout << "Produk tidak ditemukan" << endl;
     }
 }
 
@@ -214,7 +240,7 @@ void produkTermurah(List L){
         cout << "Belum ada produk!!!" << endl;
         return;
     }
-    k = L.first
+    k = L.first;
     while(k != nullptr){
         p = k-> firstProduk;
 
@@ -232,9 +258,11 @@ void produkTermurah(List L){
 void produkTermahal(List L){
     adrKategori k = L.first;
     adrProduk p;
-    int maxHarga;
+    int maxHarga = 0;
     bool ditemukan = false;
 
+    while (k != nullptr) {
+        p = k->firstProduk;
 
         while (p != nullptr) {
             if (!ditemukan || p->info.harga > maxHarga) {
@@ -253,7 +281,6 @@ void produkTermahal(List L){
     }
 
     k = L.first;
-
     while (k != nullptr) {
         p = k->firstProduk;
 
@@ -266,7 +293,6 @@ void produkTermahal(List L){
             }
             p = p->next;
         }
-
         k = k->next;
     }
 }
@@ -276,7 +302,7 @@ void cariRentanProduk(List L, int a, int b){
     bool ditemukan = false;
 
     if(a > b){
-        cout << "Harga Tidak Valid" endl;
+        cout << "Harga Tidak Valid" << endl;
         return;
     }
 
@@ -298,6 +324,6 @@ void cariRentanProduk(List L, int a, int b){
     }
 
     if(!ditemukan){
-        cout << "Produk dalam rentan tersebut tidak ditemukan" endl;
+        cout << "Produk dalam rentan tersebut tidak ditemukan" << endl;
     }
 }
