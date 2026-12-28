@@ -53,8 +53,8 @@ void insertKategori(List& L, adrKategori k)
 void insertProduk(adrKategori k, infotypeProduk x)
 {
     adrProduk p = createProduk(x);
-    if (k.firstProduk == nullptr){
-        k.firstProduk = p;
+    if (k->firstProduk == nullptr){
+        k->firstProduk = p;
     }else {
         adrProduk q = k->firstProduk;
         while (q->next != nullptr){
@@ -93,13 +93,13 @@ void deleteKategori(List &L, string id){
     cout << "Kategori berhasi diapus, yeyy" << endl;
 }
 void deleteProduk(adrKategori k, string kode){
-    if(p == nullptr || p->firstProduk == nullptr){
+    if(k == nullptr || k->firstProduk == nullptr){
         cout << "Tidak ada produk tersebut disini" << endl;
         return;
     }
 
-    adrProduk c = p->firstProduk;
-    adrKategori prec = nullptr;
+    adrProduk c = k->firstProduk;
+    adrProduk prec = nullptr;
 
     while(c != nullptr && c->info.kodeProduk != kode){
         prec = c;
@@ -111,13 +111,13 @@ void deleteProduk(adrKategori k, string kode){
         return;
     }
 
-    if(c == p->firstProduk){
-        p->firstProduk = c->next;
+    if(c == k->firstProduk){
+        k->firstProduk = c->next;
     } else {
         prec-> next = c-> next;
     }
 
-    deleteProduk c;
+    delete c;
 
     cout << "Produk berhasil dihapus";
 }
