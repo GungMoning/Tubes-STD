@@ -49,8 +49,6 @@ void deleteKategori(List &L, string id);
 void deleteProduk(adrKategori k, string kode);
 adrKategori findKategori(List L, string id);
 adrProduk findProduk(adrKategori k, string kode);
-void printKategori(List L);
-void printProduk(adrKategori k);
 bool isEmptyKategori(List L);
 bool isEmptyProduk(adrKategori k);
 void stokIn(adrProduk p, int jumlah);
