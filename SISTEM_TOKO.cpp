@@ -194,17 +194,27 @@ int totalInventoryValue(List L){
 void printAll(List L){
     adrKategori k = L.first;
 
-    while(k != nullptr){
-        cout << "Kategori       : " << k->info.namaKategori << " (" << k->info.idKategori << ")" << endl;
-        cout << "Nama Produk         Stok " << endl;
+    if (k == nullptr) {
+        cout << "Data masih kosong" << endl;
+    }
+
+    while (k != nullptr) {
+        cout << endl;
+        cout << "===== " << k->info.namaKategori << " (" << k->info.idKategori << ") =====" << endl;
 
         adrProduk p = k->firstProduk;
-        while(p != nullptr){
-            cout << "- " << p->info.namaProduk << "          (" << p->info.stok << ")" << endl;
+        if (p == nullptr) {
+            cout << "Belum ada produk" << endl;
+        }
+
+        while (p != nullptr) {
+            cout << "[" << p->info.kodeProduk << "] " << p->info.namaProduk << endl;
+            cout << "      Merek : " << p->info.merek << endl;
+            cout << "      Harga : Rp" << p->info.harga << endl;
+            cout << "      Stok  : " << p->info.stok << endl;
             p = p->next;
         }
 
-        cout << endl;
         k = k->next;
     }
 }

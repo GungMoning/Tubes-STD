@@ -15,6 +15,16 @@ int main()
     string id, kode;
     int pilihan, jumlah, a, b;
 
+    xk = {"K01", "Laptop"};
+    k = createKategori(xk);
+    insertKategori(L, k);
+    xp = {"P01", "Vivobook 14", "Asus", 8500000, 10};
+    insertProduk(k, xp);
+    xp = {"P02", "IdeaPad Slim 3", "Lenovo", 7500000, 8};
+    insertProduk(k, xp);
+    xp = {"P03", "MacBook Air M2", "Apple", 15000000, 5};
+    insertProduk(k, xp);
+
     do {
         cout << endl << "===== INVENTARIS TOKO ELEKTRONIK =====" << endl;
         cout << "1. Tambah kategori" << endl;

@@ -1,8 +1,12 @@
 # depslib dependency file v1.0
-1798465896 source:c:\users\gung moning\documents\github\tubes std\main.cpp
+1798528851 source:c:\users\gung moning\documents\github\tubes std\main.cpp
 	<iostream>
 	"SISTEM_TOKO.h"
 
-1798458352 c:\users\gung moning\documents\github\tubes std\sistem_toko.h
+1798528215 c:\users\gung moning\documents\github\tubes std\sistem_toko.h
 	<iostream>
+
+1798528822 source:c:\users\gung moning\documents\github\tubes std\sistem_toko.cpp
+	<iostream>
+	"SISTEM_TOKO.h"
 
